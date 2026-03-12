@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Drill 1 </title>
+
+<style>
+
+body {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    text-align: center;
+    margin-top: 80px;
+    background-color:bisque
+}
+
+.container {
+    background-color: ghostwhite;
+    padding: 20px;
+    width:300px ;
+    margin: auto;
+    border: 1px solid black;
+    border-radius: 10px;
+}
+
+input{
+    padding: 6px;
+    width: 80%;
+    margin-bottom: 10px;
+}
+
+button{
+    padding: 8px 15px;
+    border-radius: 10px;
+}
+
+.output{
+    margin-top: 15px;
+    text-align: left;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2> Electricity Consumption Classifier </h2>
+    <img src="" class="img-fluid rounded shadow" alt="kWh">
+    <input type="number" id="score" placeholder="Input kilowatt per hour">
+    <br>
+    <button onclick="evaluateScore()"> Consuption Classification </button>
+    <div class="output">
+        <p id="status"> </p>
+        <p id="grade"> </p>
+    </div>
+</div>
+
+<script>
+    function evaluateScore(){
+        var studentScore =document.getElementById("score").value;
+
+        if(studentScore === ""){
+            alert("input kilowatt per hour")
+            return;
+        } 
+
+        studentScore= Number(studentScore)
+        var passStatus = "";
+
+        if(studentScore >= 301) {
+        passStatus = "Status: High Consumption";
+        } else {
+            passStatus = "Status:Low Consumption";}
+
+        var letterGrade = "";
+        if(studentScore >= 500){
+        letterGrade="Heavy Electricity user";
+        }else if(studentScore>=301 <= 500){
+            letterGrade="Higher Electricity user";
+        }else if(studentScore>=201 <= 300){
+            letterGrade="Typical Electricity user";
+        }else if(studentScore>=101 <= 200){
+            letterGrade="Normal residential rate";
+        } else {letterGrade="Discounted Electricity rates"
+        }
+
+        var gradeRemark = "";
+
+        document.getElementById("status").innerHTML=passStatus;
+        document.getElementById("grade").innerHTML="Grade:" + letterGrade + " " + gradeRemark;
+
+    }
+</script>
+
+
+
+</body>
+</html>
